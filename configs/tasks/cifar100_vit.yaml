@@ -1,0 +1,15 @@
+name: cifar100_vit
+backbone: google/vit-base-patch16-224
+backbone_type: vit
+dataset_name: cifar100
+dataset_config: null
+text_field: null
+text_field2: null
+label_field: fine_label
+num_classes: 100
+image_size: 224
+train_split: train
+val_split: test
+val_size: 1000
+train_size: 5000
+batch_size: 32

@@ -1,0 +1,5 @@
+name: ihaho
+population_size: 20
+max_generations: 50
+tent_interval: 10
+seed: 42

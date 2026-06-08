@@ -1,0 +1,7 @@
+name: bohb
+population_size: 20
+max_generations: 50
+max_iter: 81
+eta: 3.0
+min_points_in_model: 10
+seed: 42

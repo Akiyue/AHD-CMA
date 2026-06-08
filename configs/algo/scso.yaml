@@ -1,0 +1,5 @@
+name: scso
+population_size: 20
+max_generations: 50
+sensitivity_max: 2.0
+seed: 42

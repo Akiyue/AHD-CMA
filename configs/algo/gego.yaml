@@ -1,0 +1,7 @@
+name: gego
+population_size: 20
+max_generations: 50
+sigma_start: 0.3
+sigma_end: 0.05
+elite_fraction: 0.2
+seed: 42

@@ -1,0 +1,22 @@
+{
+  "title": "AHD-CMA: An Adaptive Hybrid Dhole-CMA-ES Optimizer with Probe-then-Lock Phase Switching",
+  "description": "Implementation, official CEC-2022 (opfunu) benchmark harness, LoRA hyperparameter-tuning case study, figure/table generators, and released result files for the AHD-CMA paper. AHD-CMA pairs the Dhole Optimization Algorithm (DOA) with CMA-ES via a probe-then-lock phase controller. The release includes 11,520 official CEC-2022 runs (dims 10 and 20), 1,800 ablation runs, 270 LoRA tuning runs, and 150 sensitivity runs as JSON records.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tran, Huy Hoang Son",
+      "affiliation": "Department of Information Technology, Hanoi University, Hanoi, Vietnam"
+    }
+  ],
+  "keywords": [
+    "evolutionary computation",
+    "hybrid metaheuristics",
+    "CMA-ES",
+    "CEC-2022 benchmark",
+    "hyperparameter optimization",
+    "low-rank adaptation",
+    "vision transformers"
+  ],
+  "access_right": "open"
+}

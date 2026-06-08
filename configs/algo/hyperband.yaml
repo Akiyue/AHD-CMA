@@ -1,0 +1,6 @@
+name: hyperband
+population_size: 20
+max_generations: 50
+max_iter: 81
+eta: 3.0
+seed: 42

@@ -1,0 +1,4 @@
+name: random
+population_size: 20
+max_generations: 50
+seed: 42

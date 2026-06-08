@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ahdcma"
+version = "0.1.0"
+description = "Adaptive Hybrid Dhole–CMA-ES Optimizer for LoRA-based PEFT of Vision Transformers"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "AHD-CMA authors" }]
+dependencies = [
+    "torch==2.4.1",
+    "torchvision==0.19.1",
+    "transformers==4.45.2",
+    "peft==0.13.2",
+    "timm==1.0.11",
+    "datasets==3.0.2",
+    "accelerate==1.0.1",
+    "cma==4.0.0",
+    "optuna==4.0.0",
+    "hyperopt==0.2.7",
+    "opfunu==1.0.4",
+    "numpy==1.26.4",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "pandas==2.2.3",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "tqdm==4.66.5",
+    "pyyaml==6.0.2",
+    "hydra-core==1.3.2",
+    "wandb==0.18.5",
+    "rich==13.9.2",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "pytest-cov==5.0.0",
+    "ruff==0.7.1",
+    "mypy==1.13.0",
+    "ipdb==0.13.13",
+    "jupyter==1.1.1",
+    "types-PyYAML",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Algorithm modules mirror published math notation (X, F, A, C, D, l, etc.)
+"src/ahdcma/algorithms/*.py" = ["N803", "N806", "E741", "RUF002"]
+# Scripts may use the same matrix-form math notation when calling
+# algorithm internals.
+"scripts/*.py" = ["N806"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+ignore_missing_imports = true
+
+# LoRA fitness wraps a lot of third-party APIs (peft, transformers,
+# torch.optim) whose type stubs are incomplete or missing. Drop strict
+# checking to a pragmatic mode for this module only.
+[[tool.mypy.overrides]]
+module = "ahdcma.fitness.lora_finetune"
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+warn_return_any = false
+disable_error_code = ["attr-defined", "name-defined", "type-arg", "index", "no-any-return"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "gpu: marks tests as requiring a GPU",
+]

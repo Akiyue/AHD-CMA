@@ -1,0 +1,5 @@
+name: woa
+population_size: 20
+max_generations: 50
+spiral_constant: 1.0
+seed: 42
