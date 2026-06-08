@@ -1,5 +1,8 @@
 # AHD-CMA
 
+[![DOI](https://zenodo.org/badge/1262491019.svg)](https://doi.org/10.5281/zenodo.20587560)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Adaptive Hybrid Dhole–CMA-ES Optimizer for LoRA-based Parameter-
 Efficient Fine-Tuning of Vision Transformers.
 
@@ -111,8 +114,9 @@ All result files generated and analysed in the paper — 11,520 official
 CEC-2022 runs (dims 10 and 20), 1,800 ablation runs, 270 LoRA tuning
 runs, and 150 sensitivity runs as JSON records — are released as
 compressed archives under the [Releases](../../releases) tab and
-archived on Zenodo (DOI in the release notes). See
-[`data_release/README.md`](data_release/README.md) for the archive
+permanently archived on Zenodo:
+**[https://doi.org/10.5281/zenodo.20587560](https://doi.org/10.5281/zenodo.20587560)**.
+See [`data_release/README.md`](data_release/README.md) for the archive
 contents, schema, and the command to reproduce every figure from them.
 Everything is released under the MIT licence.
 

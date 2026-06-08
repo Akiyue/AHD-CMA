@@ -14,6 +14,7 @@ authors:
       Department of Information Technology, Hanoi University,
       Hanoi, Vietnam
 repository-code: 'https://github.com/Akiyue/AHD-CMA'
+doi: 10.5281/zenodo.20587560
 abstract: >-
   AHD-CMA is a hybrid metaheuristic pairing the Dhole Optimization
   Algorithm (DOA) with CMA-ES via a probe-then-lock phase controller.
